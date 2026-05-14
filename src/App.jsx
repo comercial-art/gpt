@@ -6,6 +6,7 @@ import {
   List, 
   Users, 
   BarChart3, 
+  Building2,
   Settings, 
   Search,
   Filter,
@@ -21,6 +22,7 @@ import {
 import Dashboard from './components/Dashboard';
 import PipelineComercial from './components/PipelineComercial';
 import PipelineOperacional from './components/PipelineOperacional';
+import ConsultaCnpj from './components/ConsultaCnpj';
 import Toast from './components/Toast';
 import { useStore, storeActions } from './store/useStore';
 
@@ -33,13 +35,11 @@ function App() {
   const clientes = useStore(state => state.clientes);
   const leads = useStore(state => state.leads);
   const processos = useStore(state => state.processos);
-  const produtos = useStore(state => state.produtos);
   const configuracoes = useStore(state => state.configuracoes);
   const notifications = useStore(state => state.notifications);
 
   // Estados para modais e formulários
   const [showClienteModal, setShowClienteModal] = useState(false);
-  const [showConfigModal, setShowConfigModal] = useState(false);
   const [configTab, setConfigTab] = useState('usuarios');
   const [clienteForm, setClienteForm] = useState({
     nome: '',
@@ -56,6 +56,7 @@ function App() {
     { id: 'lista-processos', label: 'Lista de Processos', icon: List, description: 'Todos os processos unificados', badge: leads.length + processos.length },
     { id: 'crm', label: 'CRM', icon: Users, description: 'Gestão de relacionamentos' },
     { id: 'analytics', label: 'Analytics', icon: BarChart3, description: 'Relatórios e métricas' },
+    { id: 'consulta-cnpj', label: 'Consulta CNPJ', icon: Building2, description: 'Consulta cadastral Receita/CNPJ.ws' },
     { id: 'configuracoes', label: 'Configurações', icon: Settings, description: 'Configurações do sistema' }
   ];
 
@@ -289,6 +290,9 @@ function App() {
             </div>
           </div>
         );
+      
+      case 'consulta-cnpj':
+        return <ConsultaCnpj />;
       
       case 'analytics':
         return (
