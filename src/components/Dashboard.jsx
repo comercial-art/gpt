@@ -44,7 +44,7 @@ const Dashboard = () => {
           )}
         </div>
         <div className={`p-3 bg-${color}-100 rounded-lg`}>
-          <Icon className={`h-6 w-6 text-${color}-600`} />
+          {React.createElement(Icon, { className: `h-6 w-6 text-${color}-600` })}
         </div>
       </div>
       {trend && (
